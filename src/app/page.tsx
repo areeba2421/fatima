@@ -1,102 +1,126 @@
-import Image from "next/image";
+"use client";
 
-export default function Home() {
+export default function SchoolWebsite() {
+  const classes = [
+    { id: 1, name: "Junior School", desc: "Playgroup to Grade 5", img: "junior.jpg" },
+    { id: 2, name: "Middle School", desc: "Grade 6 to Grade 8", img: "middle.jpg" },
+    { id: 3, name: "Senior School", desc: "Grade 9 to Grade 12", img: "senior.jpg" },
+  ];
+
+  const teachers = [
+    { id: 1, name: "Mrs. Sarah Khan", subject: "Mathematics", img: "nic.jpg" },
+    { id: 2, name: "Mr. Ali Ahmed", subject: "Science", img: "pic.jpg" },
+    { id: 3, name: "Ms. Areeba", subject: "English", img: "via.jpg" },
+  ];
+
+  const events = [
+    { id: 1, title: "Sports Day", date: "March 2025", img: "sport.jpg" },
+    { id: 2, title: "Science Fair", date: "April 2025", img: "science.jpg" },
+    { id: 3, title: "Annual Function", date: "May 2025", img: "event.jpg" },
+  ];
+
   return (
-    <div className="font-sans grid grid-rows-[20px_1fr_20px] items-center justify-items-center min-h-screen p-8 pb-20 gap-16 sm:p-20">
-      <main className="flex flex-col gap-[32px] row-start-2 items-center sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={180}
-          height={38}
-          priority
-        />
-        <ol className="font-mono list-inside list-decimal text-sm/6 text-center sm:text-left">
-          <li className="mb-2 tracking-[-.01em]">
-            Get started by editing{" "}
-            <code className="bg-black/[.05] dark:bg-white/[.06] font-mono font-semibold px-1 py-0.5 rounded">
-              src/app/page.tsx
-            </code>
-            .
-          </li>
-          <li className="tracking-[-.01em]">
-            Save and see your changes instantly.
-          </li>
-        </ol>
+    <div className="bg-gray-50 text-gray-800">
+      {/* Navbar */}
+      <header className="bg-gradient-to-r from-blue-600 to-green-600 text-white p-4 shadow-md fixed top-0 w-full z-50">
+        <nav className="container mx-auto flex justify-between items-center">
+          <h1 className="text-2xl font-bold">Green Valley School</h1>
+          <div className="space-x-4 font-medium">
+            <a href="#home" className="hover:text-yellow-300">Home</a>
+            <a href="#about" className="hover:text-yellow-300">About</a>
+            <a href="#classes" className="hover:text-yellow-300">Classes</a>
+            <a href="#teachers" className="hover:text-yellow-300">Teachers</a>
+            <a href="#events" className="hover:text-yellow-300">Events</a>
+            <a href="#contact" className="hover:text-yellow-300">Contact</a>
+          </div>
+        </nav>
+      </header>
 
-        <div className="flex gap-4 items-center flex-col sm:flex-row">
-          <a
-            className="rounded-full border border-solid border-transparent transition-colors flex items-center justify-center bg-foreground text-background gap-2 hover:bg-[#383838] dark:hover:bg-[#ccc] font-medium text-sm sm:text-base h-10 sm:h-12 px-4 sm:px-5 sm:w-auto"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={20}
-              height={20}
-            />
-            Deploy now
-          </a>
-          <a
-            className="rounded-full border border-solid border-black/[.08] dark:border-white/[.145] transition-colors flex items-center justify-center hover:bg-[#f2f2f2] dark:hover:bg-[#1a1a1a] hover:border-transparent font-medium text-sm sm:text-base h-10 sm:h-12 px-4 sm:px-5 w-full sm:w-auto md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Read our docs
-          </a>
-        </div>
+      <main className="pt-20">
+        {/* Hero Section */}
+        <section id="home" className="text-center py-20 bg-gradient-to-r from-green-100 to-blue-100">
+          <h2 className="text-5xl font-extrabold mb-4 text-blue-700">Welcome to Green Valley School</h2>
+          <p className="text-lg text-gray-700 mb-6">
+            A place where knowledge meets excellence and every student shines.
+          </p>
+          <img
+            src="sch.jpg"
+            alt="School"
+            className="rounded-xl shadow-lg mx-auto mt-8"
+          />
+        </section>
+
+        {/* About Section */}
+        <section id="about" className="text-center py-16 bg-white">
+          <h2 className="text-3xl font-bold mb-4 text-blue-700">About Us</h2>
+          <p className="text-gray-600 max-w-xl mx-auto">
+            Green Valley School has been nurturing young minds since 1995. 
+            We focus on academic excellence, character building, and extracurricular activities 
+            to ensure the holistic development of our students.
+          </p>
+        </section>
+
+        {/* Classes Section */}
+        <section id="classes" className="py-16 container mx-auto">
+          <h2 className="text-3xl font-bold mb-8 text-center text-blue-700">Our Classes</h2>
+          <div className="grid md:grid-cols-3 gap-8">
+            {classes.map((cls) => (
+              <div key={cls.id} className="bg-white rounded-xl shadow-lg p-4 hover:shadow-xl transition">
+                <img src={cls.img} alt={cls.name} className="rounded-lg w-full h-40 object-cover" />
+                <h3 className="text-xl font-semibold mt-4">{cls.name}</h3>
+                <p className="text-gray-600">{cls.desc}</p>
+              </div>
+            ))}
+          </div>
+        </section>
+
+        {/* Teachers Section */}
+        <section id="teachers" className="py-16 bg-gray-100">
+          <h2 className="text-3xl font-bold mb-8 text-center text-blue-700">Our Teachers</h2>
+          <div className="flex justify-center gap-8">
+            {teachers.map((teacher) => (
+              <div key={teacher.id} className="bg-white shadow-lg rounded-xl p-6 text-center w-48 hover:scale-105 transition">
+                <img src={teacher.img} alt={teacher.name} className="w-20 h-20 rounded-full mx-auto mb-3" />
+                <h3 className="font-semibold">{teacher.name}</h3>
+                <p className="text-gray-600 text-sm">{teacher.subject}</p>
+              </div>
+            ))}
+          </div>
+        </section>
+
+        {/* Events Section */}
+        <section id="events" className="py-16 container mx-auto">
+          <h2 className="text-3xl font-bold mb-8 text-center text-blue-700">Upcoming Events</h2>
+          <div className="grid md:grid-cols-3 gap-8">
+            {events.map((event) => (
+              <div key={event.id} className="bg-white rounded-xl shadow-lg p-4 hover:shadow-xl transition">
+                <img src={event.img} alt={event.title} className="rounded-lg w-full h-40 object-cover" />
+                <h3 className="text-xl font-semibold mt-4">{event.title}</h3>
+                <p className="text-gray-600">{event.date}</p>
+              </div>
+            ))}
+          </div>
+        </section>
+
+        {/* Contact Section */}
+        <section id="contact" className="py-16 bg-white">
+          <div className="max-w-lg mx-auto text-center">
+            <h2 className="text-3xl font-bold mb-4 text-blue-700">Contact Us</h2>
+            <form className="space-y-4">
+              <input type="text" placeholder="Your Name" className="w-full p-3 border rounded-lg" />
+              <input type="email" placeholder="Your Email" className="w-full p-3 border rounded-lg" />
+              <textarea placeholder="Your Message" className="w-full p-3 border rounded-lg" rows={4} />
+              <button className="bg-blue-600 text-white px-4 py-2 rounded-lg hover:bg-blue-700">
+                Send
+              </button>
+            </form>
+          </div>
+        </section>
       </main>
-      <footer className="row-start-3 flex gap-[24px] flex-wrap items-center justify-center">
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/file.svg"
-            alt="File icon"
-            width={16}
-            height={16}
-          />
-          Learn
-        </a>
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/window.svg"
-            alt="Window icon"
-            width={16}
-            height={16}
-          />
-          Examples
-        </a>
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://nextjs.org?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/globe.svg"
-            alt="Globe icon"
-            width={16}
-            height={16}
-          />
-          Go to nextjs.org →
-        </a>
+
+      {/* Footer */}
+      <footer className="bg-gray-900 text-white text-center p-4">
+        <p>© 2025 Green Valley School. All rights reserved.</p>
       </footer>
     </div>
   );
